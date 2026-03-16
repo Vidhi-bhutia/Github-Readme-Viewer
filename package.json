@@ -1,0 +1,80 @@
+{
+  "name": "readme-live-preview",
+  "displayName": "README Live Preview",
+  "description": "Convert and view markdown files in GitHub-style format with syntax highlighting",
+  "version": "1.0.0",
+  "publisher": "vidhibhutia",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vidhi-bhutia/Github-Readme-Viewer"
+  },
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:readme-live-preview.openPreview",
+    "onCommand:readme-live-preview.openPreviewSide"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "readme-live-preview.openPreview",
+        "title": "README Live Preview: Open Preview",
+        "when": "resourceExtname == .md"
+      },
+      {
+        "command": "readme-live-preview.openPreviewSide",
+        "title": "README Live Preview: Open Preview to Side",
+        "when": "resourceExtname == .md"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "readme-live-preview.openPreview",
+          "when": "resourceExtname == .md",
+          "group": "1_modification"
+        },
+        {
+          "command": "readme-live-preview.openPreviewSide",
+          "when": "resourceExtname == .md",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.110.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/markdown-it": "^13.0.2",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "highlight.js": "^11.9.0"
+  }
+}
